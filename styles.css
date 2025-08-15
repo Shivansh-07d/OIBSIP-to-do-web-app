@@ -1,0 +1,157 @@
+:root{
+  --bg:#f6f7f8;
+  --card:#ffffff;
+  --muted:#9aa3ad;
+  --accent:#ffd34d;
+  --accent-2:#f7e6c2;
+  --text:#0f1721;
+  --glass: rgba(255,255,255,0.7);
+  --radius:14px;
+  --shadow: 0 6px 18px rgba(15, 23, 33, 0.06);
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#app{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg,var(--bg),#ffffff);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+}
+
+/* App layout */
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:220px;
+  background:linear-gradient(180deg,#fbfbfb,#ffffff);
+  border-right: 1px solid rgba(16,24,32,0.04);
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  align-items:flex-start;
+}
+.brand .logo{
+  font-weight:800;
+  font-size:20px;
+}
+.brand .accent{color:var(--accent)}
+.menu{display:flex;flex-direction:column;gap:8px;width:100%}
+.menu-item{
+  background:transparent;border:0;padding:10px 12px;border-radius:10px;cursor:pointer;
+  text-align:left;font-weight:600;color:var(--muted);
+}
+.menu-item.active{background:var(--text);color:#fff;box-shadow:var(--shadow)}
+.workspace{margin-top:auto;width:100%}
+.workspace label{font-size:12px;color:var(--muted)}
+.workspace select{width:100%;padding:8px;margin-top:8px;border-radius:10px;border:1px solid rgba(15,23,33,0.06);background:#fff}
+
+/* main */
+.main{flex:1;padding:20px 28px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.topbar .left{display:flex;align-items:center;gap:12px}
+.topbar h1{margin:0;font-size:18px}
+.hamburger{display:none}
+.search input{padding:10px 14px;border-radius:20px;border:1px solid rgba(15,23,33,0.06);min-width:300px}
+.profile{display:flex;gap:12px;align-items:center}
+.profile .avatar{background:#ffd34d;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.profile .bell{font-size:18px}
+
+/* content */
+.content{margin-top:8px}
+.top-cards{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.today h2{margin:0;font-size:24px}
+.start-timer button{background:var(--accent);border:0;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);cursor:pointer}
+
+/* grid */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:18px;
+  align-items:start;
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow);
+  transition:transform .25s, box-shadow .25s;
+}
+.card:hover{transform:translateY(-6px)}
+.kpi{display:flex;flex-direction:column;gap:12px}
+.kpi-title{color:var(--muted);font-weight:600}
+.kpi-value{font-size:20px;font-weight:800}
+
+.recent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.thumb{height:56px;background:linear-gradient(90deg,#eef7ff,#f3fff0);border-radius:8px}
+
+.projects .proj-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(15,23,33,0.03)}
+.card-header{display:flex;justify-content:space-between;align-items:center}
+.card-header h3{margin:0}
+.card-header .small{background:var(--accent-2);border:0;padding:6px 10px;border-radius:10px}
+
+/* Task Manager big card */
+.task-manager.big{grid-column: span 2;}
+.task-header{display:flex;justify-content:space-between;align-items:center}
+.task-controls{display:flex;gap:8px;align-items:center}
+.task-controls input, .task-controls select{padding:8px 10px;border-radius:10px;border:1px solid rgba(15,23,33,0.06)}
+.task-controls button{background:var(--text);color:#fff;padding:8px 12px;border-radius:10px;border:0;cursor:pointer}
+
+.task-body{margin-top:14px;min-height:160px}
+.tasks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.task{
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid rgba(15,23,33,0.04);
+  transition:transform .18s, box-shadow .18s;
+  background:linear-gradient(180deg,#fff,#fbfbfb);
+}
+.task:hover{transform:translateY(-4px)}
+.task .left{flex:1;display:flex;gap:12px;align-items:center}
+.task .title{font-weight:700}
+.task .meta{font-size:12px;color:var(--muted)}
+.task .actions{display:flex;gap:8px;align-items:center}
+.small-btn{background:none;border:0;padding:6px;border-radius:8px;cursor:pointer}
+.complete{background:linear-gradient(90deg,#ecfff0,#e7f9eb);border:1px solid rgba(16,185,129,0.08)}
+
+.task-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+
+/* members */
+.members .member{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfbfb)}
+.avatar.small{width:40px;height:40px;border-radius:8px;background:linear-gradient(90deg,#ffd34d,#ffd78f);display:flex;align-items:center;justify-content:center}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(12,16,20,0.28);backdrop-filter: blur(4px);z-index:50}
+.modal[aria-hidden="false"]{display:flex}
+.modal-box{background:var(--card);padding:20px;border-radius:16px;min-width:320px;max-width:620px;box-shadow:0 20px 40px rgba(10,10,10,0.12)}
+.modal-box h2{margin-top:0}
+.modal-box label{font-size:13px;color:var(--muted);display:block;margin-top:10px}
+.modal-box input[type="text"], .modal-box textarea, .modal-box input[type="datetime-local"]{
+  width:100%;padding:10px;border-radius:10px;border:1px solid rgba(15,23,33,0.06);margin-top:6px
+}
+.row{display:flex;gap:12px}
+.row > div{flex:1}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+button.ghost{background:transparent;border:1px solid rgba(15,23,33,0.06);padding:8px 12px;border-radius:10px;cursor:pointer}
+
+/* small responsive */
+@media (max-width:1100px){
+  .grid{grid-template-columns: repeat(2,1fr)}
+  .task-manager.big{grid-column: span 2;}
+  .search input{min-width:160px}
+}
+@media (max-width:730px){
+  .app{flex-direction:column}
+  .sidebar{width:100%;display:flex;flex-direction:row;justify-content:space-between;align-items:center}
+  .main{padding:12px}
+  .grid{grid-template-columns:1fr}
+  .task-manager.big{grid-column: auto}
+  .hamburger{display:inline-block}
+}
+
+
+
+
+
+

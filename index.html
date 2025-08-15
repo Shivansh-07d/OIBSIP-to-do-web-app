@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TaskY — Task Manager Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Icons -->
+  <script>
+    // small helper to use SVG icons via JS if needed
+  </script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">TASK<span class="accent">Y</span></div>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active">Dashboard</button>
+        <button class="menu-item">Analytics</button>
+        <button class="menu-item">Timesheets</button>
+        <button class="menu-item">Todo</button>
+        <button class="menu-item">Report</button>
+        <button class="menu-item">Settings</button>
+      </nav>
+
+      <div class="workspace">
+        <label>Workspace</label>
+        <select id="workspace-select">
+          <option>Matrix Domain</option>
+          <option>Design Team</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- Header -->
+      <header class="topbar">
+        <div class="left">
+          <button class="hamburger" aria-label="menu">☰</button>
+          <h1>Dashboard</h1>
+        </div>
+
+        <div class="right">
+          <div class="search">
+            <input id="search" placeholder="Search Project ..." />
+          </div>
+          <div class="profile">
+            <div class="bell">🔔</div>
+            <div class="avatar">M</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Grid -->
+      <section class="content">
+
+        <!-- Top Controls -->
+        <div class="top-cards">
+          <div class="today">
+            <h2>Today</h2>
+            <div class="date" id="today-date"></div>
+          </div>
+
+          <div class="start-timer">
+            <button id="start-timer">Start Time Tracker ▶</button>
+          </div>
+        </div>
+
+        <!-- Dashboard widgets + Task Manager -->
+        <div class="grid">
+
+          <!-- Cards left: KPIs (visual look only) -->
+          <div class="card kpi">
+            <div class="kpi-title">Weekly Activity</div>
+            <div class="kpi-value">0%</div>
+          </div>
+
+          <div class="card kpi">
+            <div class="kpi-title">Worked This Week</div>
+            <div class="kpi-value">40:00:05</div>
+          </div>
+
+          <div class="card kpi">
+            <div class="kpi-title">Projects Worked</div>
+            <div class="kpi-value">02</div>
+          </div>
+
+          <!-- RECENT ACTIVITY (Placeholder visuals) -->
+          <div class="card recent">
+            <div class="card-header">
+              <h3>Recent Activity</h3>
+              <button class="small">View All</button>
+            </div>
+            <div class="recent-grid">
+              <!-- placeholder thumbnails -->
+              <div class="thumb"></div>
+              <div class="thumb"></div>
+              <div class="thumb"></div>
+              <div class="thumb"></div>
+            </div>
+          </div>
+
+          <!-- PROJECTS SUMMARY (visual) -->
+          <div class="card projects">
+            <div class="card-header">
+              <h3>Projects</h3>
+            </div>
+            <div class="project-list">
+              <div class="proj-row"><span>Project one</span><span class="time">00:40:00</span></div>
+              <div class="proj-row"><span>Project Two</span><span class="time">00:10:00</span></div>
+              <div class="proj-row"><span>Project Three</span><span class="time">00:20:00</span></div>
+              <div class="proj-row"><span>Project Four</span><span class="time">00:30:00</span></div>
+            </div>
+          </div>
+
+          <!-- TASK MANAGER MAIN CARD (big) -->
+          <div class="card task-manager big" id="task-manager">
+
+            <div class="task-header">
+              <h3>To Do</h3>
+
+              <div class="task-controls">
+                <input id="filter-search" placeholder="Search tasks..." />
+                <select id="category-filter">
+                  <option value="all">All Categories</option>
+                </select>
+                <button id="add-task-open">+ New Task</button>
+              </div>
+            </div>
+
+            <div class="task-body">
+              <ul id="task-list" class="tasks"></ul>
+            </div>
+
+            <div class="task-footer">
+              <small id="task-count">0 tasks</small>
+              <button id="clear-completed" class="ghost">Clear Completed</button>
+            </div>
+          </div>
+
+          <!-- MEMBERS (visual) -->
+          <div class="card members">
+            <div class="card-header"><h3>Members</h3></div>
+            <div class="member-list">
+              <div class="member">
+                <div class="avatar small">J</div>
+                <div class="meta">
+                  <div class="name">You</div>
+                  <div class="role">project name</div>
+                </div>
+                <div class="hours">00:00:00</div>
+              </div>
+
+              <div class="member">
+                <div class="avatar small">R</div>
+                <div class="meta">
+                  <div class="name">Me</div>
+                  <div class="role">Project Name</div>
+                </div>
+                <div class="hours">08:40:00</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Add/Edit Task Modal -->
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal-box">
+        <button class="close" id="modal-close">✕</button>
+        <h2 id="modal-title">New Task</h2>
+
+        <form id="task-form">
+          <label>Title</label>
+          <input id="task-title" required maxlength="100" />
+
+          <label>Description</label>
+          <textarea id="task-desc" rows="3"></textarea>
+
+          <div class="row">
+            <div>
+              <label>Category</label>
+              <input id="task-category" placeholder="e.g. Work, Personal" />
+            </div>
+
+            <div>
+              <label>Due (optional)</label>
+              <input id="task-due" type="datetime-local" />
+            </div>
+          </div>
+
+          <div class="row">
+            <label><input id="task-remind" type="checkbox" /> Set Reminder</label>
+            <div class="hint">If checked, app will notify at task due time (permission required)</div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-task">Save Task</button>
+            <button type="button" id="cancel-task" class="ghost">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Audio for reminder -->
+    <audio id="reminder-sound" src=""></audio>
+
+  </div>
+
+  <!-- Script -->
+  <script src="app.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
